@@ -6,6 +6,7 @@ After=network-online.target redis.service database.service
 [Container]
 Image={{ immich_server_image }}
 ContainerName=immich-server
+AutoUpdate=registry
 PublishPort=2283:2283
 Volume=/mnt/truenas/pictures/Immich:/data:z
 Volume=/etc/localtime:/etc/localtime:ro

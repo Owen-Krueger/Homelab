@@ -1,0 +1,27 @@
+version: "3.8"
+services:
+  nextcloud:
+    image: ghcr.io/nextcloud-releases/all-in-one:latest
+    init: true
+    restart: always
+    container_name: nextcloud-aio-mastercontainer
+    security_opt: ["label=disable"]
+    volumes:
+      - nextcloud_aio_mastercontainer:/mnt/docker-aio-config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      NEXTCLOUD_DATADIR: /home/owen/nextcloud/data
+      NEXTCLOUD_MOUNT: /mnt/truenas/nas/
+      APACHE_PORT: 11000
+      APACHE_IP_BINDING: 0.0.0.0
+      APACHE_ADDITIONAL_NETWORK: ""
+      SKIP_DOMAIN_VALIDATION: false
+    network_mode: bridge
+    ports:
+      - 8080:8080
+    dns:
+      - 1.1.1.1
+volumes:
+  nextcloud_aio_mastercontainer:
+    name: nextcloud_aio_mastercontainer
+networks: {}

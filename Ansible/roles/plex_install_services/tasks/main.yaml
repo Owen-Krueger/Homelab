@@ -1,0 +1,29 @@
+- name: Mount Movies NFS Share
+  ansible.posix.mount:
+    src: '{{ nas_ip }}:/mnt/Eve2/NAS/Videos/Plex/Movies'
+    path: /mnt/truenas/videos/movies
+    opts: r,sync,hard
+    state: mounted
+    fstype: nfs
+  become: true
+  when: initial_install | bool == true
+
+- name: Mount Shows NFS Share
+  ansible.posix.mount:
+    src: '{{ nas_ip }}:/mnt/Eve2/NAS/Videos/Plex/Shows'
+    path: /mnt/truenas/videos/shows
+    opts: r,sync,hard
+    state: mounted
+    fstype: nfs
+  become: true
+  when: initial_install | bool == true
+
+- name: Mount DVR NFS Share
+  ansible.posix.mount:
+    src: '{{ nas_ip }}:/mnt/Eve2/NAS/Videos/Plex/DVR2'
+    path: /mnt/truenas/videos/dvr
+    opts: rw,sync,hard
+    state: mounted
+    fstype: nfs
+  become: true
+  when: initial_install | bool == true

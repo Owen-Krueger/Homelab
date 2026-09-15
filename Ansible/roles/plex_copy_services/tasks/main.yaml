@@ -1,0 +1,5 @@
+---
+- name: Copy container to host
+  ansible.builtin.template:
+    src: plex.j2
+    dest: '{{ podman_container_directory }}/plex.container'

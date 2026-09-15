@@ -12,7 +12,7 @@ authentik_oidc_mealie_configuration_url: https://auth.owenkrueger.com/applicatio
 authentik_oidc_mealie_client_id: boxFZ334P9rv1ehx2hlSAWTNDHPaG0J9xmAEisF2
 
 # Podman container registries
-authentik_server_image: ghcr.io/goauthentik/server:2026.5.6
+authentik_server_image: ghcr.io/goauthentik/server:2026.8.2
 authentik_redis_image: docker.io/library/redis:alpine
 authentik_database_image: docker.io/library/postgres:16-alpine
 

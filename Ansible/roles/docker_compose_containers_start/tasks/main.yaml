@@ -1,0 +1,6 @@
+---
+- name: Start {{ service_name }}
+  community.docker.docker_compose_v2:
+    project_src: '/home/owen/{{ service_name }}'
+    state: present
+  become: true

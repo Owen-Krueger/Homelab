@@ -39,7 +39,9 @@ all:
       go_version: "1.25.5"
     home-assistant:
       ansible_host: 192.168.100.152
-      ansible_user: owen
+      ansible_user: root
+      ansible_port: 22222
+      ansible_remote_tmp: /tmp
       app_name: home_assistant
       container_number: 111
     immich:
@@ -82,4 +84,10 @@ all:
       ansible_user: owen
       app_name: obsidian
       container_number: 124
+      podman_auto_update: true
+    plex:
+      ansible_host: 192.168.100.161
+      ansible_user: owen
+      app_name: plex
+      container_name: 120
       podman_auto_update: true
