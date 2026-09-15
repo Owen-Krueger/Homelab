@@ -55,11 +55,6 @@
         reverse_proxy {{caddy_nextcloud_ip}}
     }
 
-    @nextcloud2 host cloud2.owenkrueger.com
-    handle @nextcloud2 {
-        reverse_proxy {{caddy_nextcloud_ip_2}}
-    }
-
     @forgejo host code.owenkrueger.com
     handle @forgejo {
         reverse_proxy {{caddy_forgejo_ip}}
