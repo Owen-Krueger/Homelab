@@ -5,7 +5,7 @@ After=network-online.target
 [Container]
 Image=docker.io/actualbudget/actual-server:latest
 PublishPort=5006:5006
-Volume=/home/owen/data:/data:Z
+Volume=/home/owen/actual-budget/data:/data:Z
 
 AutoUpdate=registry
 

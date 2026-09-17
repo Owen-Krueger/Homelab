@@ -1,10 +1,4 @@
 ---
-#- name: Create bind directory
-#  ansible.builtin.file:
-#    path: "/home/owen/data"
-#    state: directory
-#    mode: '0775'
-
 - name: Add Podman secret (ACTUAL_OPENID_CLIENT_SECRET)
   containers.podman.podman_secret:
     state: present

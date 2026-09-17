@@ -1,16 +1,29 @@
 ---
-- name: Restore and Set Up Backup (data)
+# Set up directories
+- name: Create directories
   hosts: actual-budget
   gather_facts: false
 
   vars:
-    backup_source_directory: '/home/owen/data'
-    backup_target_directory: data
+    directories:
+      - path: '/home/owen/actual-budget/data'
+
+  roles:
+    - common_create_directories
+
+# Backup/Restore
+- name: Restore and Set Up Backups
+  hosts: actual-budget
+  gather_facts: false
+
+  vars:
+    directories:
+      - source_path: '/home/owen/actual-budget/data'
+        target_path: 'data'
 
   roles:
     - backup_directory_restore
     - backup_directory_backup
-
 
 - name: Add firewall ports
   hosts: actual-budget
