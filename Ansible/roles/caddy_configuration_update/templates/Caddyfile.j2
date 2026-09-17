@@ -161,26 +161,3 @@
         abort
     }
 }
-
-eloe.xyz {
-    tls {
-        dns cloudflare {{ caddy_cloudflare_api_key }}
-        propagation_delay 2m
-        resolvers 1.1.1.1
-    }
-
-    # Handle Matrix federation discovery
-    handle /.well-known/matrix/server {
-        respond `{"m.server": "eloe.xyz:443"}` 200
-        header Content-Type application/json
-    }
-
-    # Handle Matrix client discovery
-    handle /.well-known/matrix/client {
-        respond `{"m.homeserver": {"base_url": "https://eloe.xyz"}}` 200
-        header Content-Type application/json
-    }
-
-    # Reverse proxy to Synapse
-    reverse_proxy {{caddy_matrix_ip}}
-}

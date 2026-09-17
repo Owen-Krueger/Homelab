@@ -1,6 +1,10 @@
+- name: Prune everything
+  containers.podman.podman_prune:
+    system: true  
+
 - name: Pull new container images
   ansible.builtin.command: podman image pull {{ item.service_image }}
-  become: "{{ true when container_type == 'rootful' else false }}"
+  #become: "{{ true when container_type == 'rootful' else false }}"
   become: "{{ is_root_container | default(false) }}"
   loop: "{{ containers }}"
 
