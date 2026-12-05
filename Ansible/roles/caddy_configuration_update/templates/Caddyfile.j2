@@ -6,6 +6,8 @@
         # appsec_url http://localhost:7422
     }
 
+    order crowdsec first
+
     log {
         output file /var/log/caddy/access.log {
             roll_size 30MiB
@@ -16,17 +18,28 @@
     }
 
 
-    order crowdsec before reverse_proxy
+    #order crowdsec before reverse_proxy
 }
 
-*.owenkrueger.com {
+owenkrueger.com *.owenkrueger.com {
     crowdsec
     log
 
     tls {
         dns cloudflare {{ caddy_cloudflare_api_key }}
-        propagation_delay 2m
+        #propagation_delay 2m
         resolvers 1.1.1.1
+    }
+
+    @webfinger {
+        host owenkrueger.com
+        path /.well-known/webfinger
+    }
+    handle @webfinger {
+        header Content-Type "application/jrd+json"
+        header Access-Control-Allow-Origin "*"
+        header Cache-Control "public, max-age=300"
+        respond `{"subject":"acct:owen@owenkrueger.com","links":[{"rel":"http://openid.net/specs/connect/1.0/issuer","href":"https://auth.owenkrueger.com/application/o/tailscale/"}]}`
     }
 
     @authentik host auth.owenkrueger.com
@@ -156,16 +169,9 @@
         reverse_proxy {{caddy_uptime_kuma_ip}}
     }
 
-    # Webfinger for Tailscale
-    handle /.well-known/webfinger {
-        header Content-Type "application/jrd+json"
-        header Access-Control-Allow-Origin "*"
-        header Cache-Control "public, max-age=300"
-        respond `{"subject":"acct:owen@owenkrueger.com","links":[{"href": "https://auth.owenkrueger.com/application/o/tailscale/","rel":"http://openid.net/specs/connect/1.0/issuer"}]`
-    }
-
     # Fallback for otherwise unhandled domains
     handle {
-        abort
+        #abort
+        respond 404
     }
 }
