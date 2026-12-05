@@ -156,6 +156,14 @@
         reverse_proxy {{caddy_uptime_kuma_ip}}
     }
 
+    # Webfinger for Tailscale
+    handle /.well-known/webfinger {
+        header Content-Type "application/jrd+json"
+        header Access-Control-Allow-Origin "*"
+        header Cache-Control "public, max-age=300"
+        respond `{"subject":"acct:owen@owenkrueger.com","links":[{"href": "https://auth.owenkrueger.com/application/o/tailscale/","rel":"http://openid.net/specs/connect/1.0/issuer"}]`
+    }
+
     # Fallback for otherwise unhandled domains
     handle {
         abort
